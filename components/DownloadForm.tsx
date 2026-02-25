@@ -81,7 +81,7 @@ async function triggerBrowserDownload(
     reader.releaseLock();
   }
 
-  const blob = new Blob(chunks);
+  const blob = new Blob(chunks as BlobPart[]);
   const disposition = response.headers.get("Content-Disposition");
   const fileName = getFileNameFromDisposition(disposition);
   const objectUrl = URL.createObjectURL(blob);
